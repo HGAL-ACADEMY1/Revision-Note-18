@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Nutrition Revision - HGAL Academy</title>
+    
+    <!-- Google Fonts: Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #666;
+        }
+
+        /* Base Settings */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Merriweather', serif;
+            background: linear-gradient(180deg, #121212 0%, #1e1e24 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Progress Bar */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 50;
+        }
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #00C853);
+            width: 0%;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 0 10px rgba(0, 200, 83, 0.5);
+        }
+
+        /* Text Reveal Animation */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Emphasis Styles */
+        .highlight-gold {
+            color: #ffd700; /* Gold */
+            font-weight: 700;
+        }
+        .highlight-green {
+            color: #69F0AE; /* Soft Green */
+            font-weight: 700;
+        }
+        .warning {
+            color: #FFAB91; /* Soft orange/red */
+            font-weight: 700;
+        }
+        .definition-term {
+            color: #81c784; 
+            font-weight: 900;
+            border-bottom: 2px solid rgba(129, 199, 132, 0.3);
+        }
+        .transition-phrase {
+            color: #64b5f6; /* Soft Blue */
+            font-style: italic;
+            display: block;
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Button Pulse Animation */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 200, 83, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 200, 83, 0); }
+        }
+        .vip-btn {
+            animation: pulse-glow 2s infinite;
+        }
+
+        /* Lists */
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 3px solid #333;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <!-- Scroll Progress Indicator -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <main class="max-w-3xl mx-auto px-6 pt-12">
+        
+        <!-- Logo Section -->
+        <div class="flex justify-center mb-12 reveal-text">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="w-64 md:w-80 object-contain drop-shadow-2xl">
+        </div>
+
+        <!-- Lecture Title -->
+        <div class="reveal-text mb-12 text-center border-b border-gray-800 pb-8">
+            <h1 class="text-4xl md:text-5xl font-black text-white mb-4 leading-tight">Comprehensive Nutrition Care & Education</h1>
+            <p class="text-xl italic text-gray-400">👋 Hello there, young scholar! Welcome to our big combined class.</p>
+        </div>
+
+        <!-- Continuous Lecture Flow -->
+        <div id="lecture-content" class="text-[22px] md:text-[26px] leading-[1.8] space-y-8 text-gray-200 font-light">
+            
+            <!-- NOTE MAP / TOC -->
+            <div class="reveal-text bg-gray-900 border border-gray-700 rounded-2xl p-6 md:p-8 mb-16 shadow-2xl relative overflow-hidden">
+                <!-- Decorative element -->
+                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-yellow-500 rounded-full opacity-10 blur-xl"></div>
+                
+                <h3 class="text-2xl md:text-3xl font-black text-yellow-400 mb-2 text-center">🗺️ Our Learning Roadmap</h3>
+                <p class="text-[18px] md:text-[20px] text-gray-400 text-center mb-8 italic">Click on any destination below to jump straight there!</p>
+                
+                <div class="flex flex-col space-y-4 text-[20px] md:text-[22px]">
+                    <a href="#part-1" class="bg-gray-800 hover:bg-gray-700 p-4 rounded-xl border border-gray-600 transition-all duration-300 flex items-center hover:scale-[1.02] shadow-sm no-underline text-white group">
+                        <span class="text-3xl md:text-4xl mr-4 group-hover:animate-bounce">🍎</span>
+                        <span class="font-bold">Part 1: The Basics of Nutrition Education</span>
+                    </a>
+                    
+                    <a href="#part-2" class="bg-gray-800 hover:bg-gray-700 p-4 rounded-xl border border-gray-600 transition-all duration-300 flex items-center hover:scale-[1.02] shadow-sm no-underline text-white group">
+                        <span class="text-3xl md:text-4xl mr-4 group-hover:animate-bounce">💊</span>
+                        <span class="font-bold">Part 2: Care for Malnourished Children</span>
+                    </a>
+                    
+                    <a href="#part-3" class="bg-gray-800 hover:bg-gray-700 p-4 rounded-xl border border-gray-600 transition-all duration-300 flex items-center hover:scale-[1.02] shadow-sm no-underline text-white group">
+                        <span class="text-3xl md:text-4xl mr-4 group-hover:animate-bounce">❤️</span>
+                        <span class="font-bold">Part 3: Care for Hypertensive Patients</span>
+                    </a>
+                    
+                    <a href="#part-4" class="bg-gray-800 hover:bg-gray-700 p-4 rounded-xl border border-gray-600 transition-all duration-300 flex items-center hover:scale-[1.02] shadow-sm no-underline text-white group">
+                        <span class="text-3xl md:text-4xl mr-4 group-hover:animate-bounce">🍬</span>
+                        <span class="font-bold">Part 4: Diabetes Mellitus</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- SECTION 1: NUTRITION EDUCATION -->
+            <h2 id="part-1" class="text-3xl font-bold text-white mt-12 mb-6 reveal-text">Part 1: The Basics of Nutrition Education 🍎🥦</h2>
+
+            <p class="reveal-text">
+                Today, we are going to go on a journey to understand food. Not just eating it, but understanding how we talk about it and teach others about it. 
+            </p>
+
+            <p class="reveal-text">
+                First things first, there are <span class="highlight-gold">three big words</span>—or definitions—in nutrition that you absolutely need to know. Think of these as the building blocks of our lesson. These are <span class="highlight-gold">Nutrition Information</span>, <span class="highlight-gold">Nutrition Education</span>, and <span class="highlight-gold">Nutritional Counseling</span>.
+            </p>
+
+            <p class="reveal-text">
+                Let's break them down, piece by piece, so they are super easy to remember!
+            </p>
+
+            <p class="reveal-text">
+                First, let's look at <span class="definition-term">Nutrition Information</span>. 📢
+                <br>Imagine you have a big library full of facts. Nutrition Information is simply sharing those facts. It’s the dissemination (or spreading) of knowledge about different types of foods, their nutritional values, and how useful they are to the body. It’s like giving someone a map; you are imparting knowledge to clients to try and improve their health status.
+            </p>
+
+            <p class="reveal-text">
+                But giving someone a map doesn't mean they will actually walk the path, right? 🤔 That brings us to the next one.
+            </p>
+
+            <p class="reveal-text">
+                <span class="definition-term">Nutrition Education</span> is the next step up. This can be defined as a <span class="highlight-green">positive change</span> in the dietary habits of a person or a whole community.
+            </p>
+
+            <p class="reveal-text">
+                Think of it this way: Nutrition <i>information</i> is just a means to an end (it's the tool), but it is not the end goal itself. However, Nutrition <i>Education</i> is the actual result—the outcome—of delivering that information effectively. It’s all about seeing a <span class="highlight-green">real positive change</span> in how people behave toward food. ✨
+            </p>
+
+            <p class="reveal-text">
+                And finally, the third one is <span class="definition-term">Nutritional Counseling</span>. 🤝
+                <br>This is a much more personal process. It is when a client (or patient) is actively and effectively helped by a nutritionist or a dietician in a "one-on-one" setting. The goal here is to help them understand the significant role that proper nutrition plays, whether they are completely healthy or currently sick.
+            </p>
+
+            <p class="reveal-text">
+                Nutritional counseling actually serves <span class="highlight-gold">two amazing purposes</span>. First, it helps the counselor (the expert) understand what the client needs—both the needs the client knows about (we call these <em>felt needs</em>) and the ones they don't even realize they have (<em>unfelt needs</em>). Second, it allows the client to commit themselves to the care of the counselor regularly until we see a remarkable change in their eating habits.
+            </p>
+
+            <span class="transition-phrase reveal-text">Okay, let’s now move on to…</span>
+
+            <h3 class="text-2xl font-bold text-white mt-8 mb-4 reveal-text">The Goals of Nutrition Education! 🎯</h3>
+            
+            <p class="reveal-text">
+                Why do we do all of this talking and teaching? 
+            </p>
+
+            <p class="reveal-text">
+                The <span class="highlight-gold">cardinal goal</span> (which means the absolute most important one) is to create community awareness and facilitate the need for healthy eating practices. But here is a secret: a health worker can only achieve this if they first learn about the community by doing a <span class="highlight-gold">community diagnosis</span>. 🕵️‍♂️
+            </p>
+
+            <p class="reveal-text">
+                Think of yourself as a detective! This diagnosis is important because it reveals the major nutritional problems in that specific area and what factors might be blocking people from being healthy. You have to know the problem before you can fix it!
+            </p>
+
+            <p class="reveal-text">
+                There are other very important goals too. Let's list them:
+            </p>
+
+            <ul>
+                <li class="reveal-text">🚫 <span class="highlight-green">Stopping False Ads:</span> Assisting the community to identify false nutritional advertisements. Just because it’s on TV or the internet doesn’t mean it’s true!</li>
+                <li class="reveal-text">🥗 <span class="highlight-green">Eating Right:</span> Encouraging the community or individual to eat foodstuffs that will promote, sustain, and maintain quality health.</li>
+                <li class="reveal-text">📢 <span class="highlight-green">Spreading the Word:</span> Giving nutrition information through pamphlets, radio, or short television talks to tell the community how important nutrition is for total health.</li>
+                <li class="reveal-text">🌱 <span class="highlight-green">Home Gardening:</span> Motivating the community to consider home gardening. This is super cool because it helps reduce how much money a family spends on food while giving them fresh veggies!</li>
+                <li class="reveal-text">👶 <span class="highlight-green">Nutrition Action:</span> Motivating the community to establish nutrition centers where mothers can come together to exchange ideas about caring for growing infants.</li>
+                <li class="reveal-text">⚖️ <span class="highlight-green">Monitoring Growth:</span> Encouraging the community to monitor the weight gain patterns of infants, adolescents, and even the elderly. Keeping track of weight helps us know if someone is growing properly!</li>
+            </ul>
+
+            <span class="transition-phrase reveal-text">Now that we understand this, let’s talk about…</span>
+
+            <h3 class="text-2xl font-bold text-white mt-8 mb-4 reveal-text">The Methods of Disseminating Information. 🛠️</h3>
+
+            <p class="reveal-text">
+                How do we actually get the message out there to the people? 
+            </p>
+
+            <p class="reveal-text">
+                A health worker has many choices! The method they choose really depends on how much money is available (their financial background), who they are talking to (the audience), and how skilled the presenter is.
+            </p>
+
+            <p class="reveal-text">
+                If money is no problem at all 💰, the <span class="highlight-gold">Mass Media</span> (like TV and Radio) can be used to inform the huge general public about the right foodstuffs for an adequate diet.
+            </p>
+
+            <p class="reveal-text">
+                But there are other incredibly great methods too:
+            </p>
+
+            <ul>
+                <li class="reveal-text">🗣️ <span class="definition-term">Group Discussion:</span> This can be formal (like a classroom) or informal (like sitting under a tree). It works perfectly as long as the participants are aware of the nutritional problems the community is facing.</li>
+                <li class="reveal-text">👫 <span class="definition-term">Peer Nutrition Education:</span> This is very effective! "Peer to Peer" means equals teaching equals. Imagine a friend teaching a friend. There is a free flow of information between them because they are comfortable with each other. However, the nutrition educator must train the presenters very well before they become peer educators.</li>
+                <li class="reveal-text">🎭 <span class="definition-term">Role Playing:</span> This is like acting in a play! Through role-playing or fun activities, we can deliver powerful nutrition messages without it feeling boring.</li>
+                <li class="reveal-text">📖 <span class="definition-term">Story Telling:</span> Everyone loves a good story. Storytelling on nutrition is exciting and educative, though books on this specific topic can sometimes be scarce.</li>
+                <li class="reveal-text">👑 <span class="definition-term">Training Leaders:</span> We can train leaders in the community—like church, mosque, market, and traditional leaders. This is a vital tool because these leaders already have a huge audience who trust and listen to them.</li>
+                <li class="reveal-text">🎤 <span class="definition-term">Training Journalists:</span> Teaching radio and TV commentators about nutrition helps massively, because they reach so many people every single day!</li>
+            </ul>
+
+            <span class="transition-phrase reveal-text">Let’s now dive into…</span>
+
+            <h3 class="text-2xl font-bold text-white mt-8 mb-4 reveal-text">The Ultimate Method: Food Demonstration 🥘</h3>
+
+            <p class="reveal-text">
+                Of all the methods we just listed, food demonstration is considered the <span class="highlight-gold">most effective</span>. Why? Because the learners are exposed to the practical, real-life side of things. 
+            </p>
+
+            <p class="reveal-text">
+                Remember earlier when we said nutrition education is about changing behavior? That positive change usually only happens if people physically see and practice what they should do in their own homes.
+            </p>
+
+            <p class="reveal-text">
+                There is a famous Chinese saying that explains this perfectly:
+            </p>
+
+            <div class="reveal-text border-l-4 border-yellow-500 pl-6 my-8 italic text-gray-400 bg-gray-900 bg-opacity-50 p-4 rounded-r-lg">
+                “What we hear – we forget.<br>
+                What we see – we remember.<br>
+                What we do – we know.”
+            </div>
+
+            <p class="reveal-text">
+                Thus, as an educator, you should never be satisfied with just talking. You must always try to include practical demonstration! Show them how to cook it! 🍳
+            </p>
+
+            <span class="transition-phrase reveal-text">At this point, it’s important to consider…</span>
+
+            <h3 class="text-2xl font-bold text-white mt-8 mb-4 reveal-text">The Barriers to Effective Nutrition Education 🚧</h3>
+
+            <p class="reveal-text">
+                Why does nutrition education sometimes fail? Even with the best intentions, things can get in the way. Some major barriers include:
+            </p>
+
+            <ul>
+                <li class="reveal-text">1️⃣ <span class="warning">Poor knowledge of the community:</span> Before teaching, the educator must know the people! They need to know their jobs, what crops they grow, their level of education, what foods they like (preferences) or hate, food prices, and the current nutritional problems in the family or society. If you don't know who you are talking to, they simply won't listen!</li>
+                <li class="reveal-text">2️⃣ <span class="warning">Poor planning:</span> If the nutrition education program isn't planned well from the start, it won't work.</li>
+                <li class="reveal-text">3️⃣ <span class="warning">Poor communication skills:</span> If the teacher uses words that are too big or can't explain things clearly at the community level, the message gets entirely lost.</li>
+                <li class="reveal-text">4️⃣ <span class="warning">Lack of resources:</span> Sometimes, there simply aren't enough human materials (like teachers) or resources (like food or money) to get the job done.</li>
+            </ul>
+
+            <!-- SECTION 2: PEM -->
+            <span class="transition-phrase reveal-text">Next, we’ll look at…</span>
+
+            <h2 id="part-2" class="text-3xl font-bold text-white mt-16 mb-6 reveal-text border-t border-gray-800 pt-12">Part 2: Nutrition Care for Protein-Energy Malnourished Children 🍎💊</h2>
+
+            <p class="reveal-text">
+                Now that we know how to teach people, what happens when children don't get the right teachings or the right food? We encounter something called <strong>Nutrition Care for Protein-Energy Malnourished Children</strong>. 
+            </p>
+
+            <p class="reveal-text">
+                I know that sounds like a very big, complicated title! But don’t worry, we are going to break it down together, piece by piece, just like building a Lego set. 🧱
+            </p>
+
+            <p class="reveal-text">
+                First, let’s understand the big word: <span class="highlight-gold">PEM</span>. This stands for <strong>Protein-Energy Malnutrition</strong>.
+            </p>
+
+            <p class="reveal-text">
+                Imagine PEM is like a big <strong>umbrella</strong> ☂️. Under this umbrella, we have different types of sicknesses that happen when a child doesn't get enough food, or they aren't getting the right <em>kind</em> of food. It’s a spectrum—meaning it ranges from lacking just protein, all the way to lacking energy (food) entirely.
+            </p>
+
+            <p class="reveal-text">
+                Let’s meet the three "children" under this umbrella. Their names are <strong>Kwashiorkor</strong>, <strong>Marasmus</strong>, and <strong>Marasmic-Kwashiorkor</strong>. 👇
+            </p>
+
+            <ul>
+                <li class="reveal-text">🧒🏾 <span class="highlight-green">1. Kwashiorkor:</span> This happens when a child doesn't eat enough <strong>Protein</strong>. Protein is the "bodybuilder" food! 💪 It helps us build strong muscles, blood, and skin. When a child lacks this, they might look miserable and sad. 😢 They often have something called <strong>oedema</strong>—which is a fancy word for swelling—and a "moon face" (their face looks very round and puffy). 🌕</li>
+                <li class="reveal-text">🦴 <span class="highlight-green">2. Marasmus:</span> This is the term we use for children who simply <strong>do not have enough food of any kind</strong>. They are starving. These children usually look very anxious and hungry. They are very thin because their body is using up all its energy just to stay alive. 😔</li>
+                <li class="reveal-text">🍂 <span class="highlight-green">3. Marasmic-Kwashiorkor:</span> As the name suggests, this is a dangerous mix of both! These poor children show signs of <strong>both</strong> Kwashiorkor (protein lack) and Marasmus (starvation).</li>
+                <li class="reveal-text">📉 <span class="highlight-green">4. Undernourished:</span> We also have children who are "Undernourished." These are children who are just starting to show early signs of sickness. Their weight is lower than normal, but they aren't as severely sick as the others yet.</li>
+            </ul>
+
+            <span class="transition-phrase reveal-text">Okay, let’s now move on to…</span>
+
+            <h3 class="text-2xl font-bold text-white mt-8 mb-4 reveal-text">Identifying the Features! 🕵️‍♂️</h3>
+
+            <p class="reveal-text">
+                Before we can feed them properly, we need to be like detectives and know exactly what sickness we are looking at. 🔍 Here is the exact way we can tell the difference between Marasmus, Kwashiorkor, and the others based on their features:
+            </p>
+
+            <ul>
+                <li class="reveal-text"><strong>A. Look at their Age 🎂</strong><br>
+                    👶 <em>Marasmus:</em> Usually affects babies 1-2 years old.<br>
+                    🧒 <em>Kwashiorkor:</em> Affects slightly older toddlers, 1-4 years old.<br>
+                    👦 <em>Marasmic-Kwashiorkor & Undernutrition:</em> Also common in 1-4 years old.
+                </li>
+                
+                <li class="reveal-text"><strong>B. Look for Oedema (The Swelling) 🎈</strong><br>
+                    <em>Marasmus:</em> No swelling (–).<br>
+                    <em>Kwashiorkor:</em> Very severe swelling (+++). It's very prominent.<br>
+                    <em>Marasmic-Kwashiorkor:</em> Some swelling (+).<br>
+                    <em>Undernutrition:</em> No swelling (–).
+                </li>
+
+                <li class="reveal-text"><strong>C. Look at Weight Loss 📉</strong><br>
+                    <em>Marasmus:</em> Very severe weight loss (+++). They are incredibly thin.<br>
+                    <em>Kwashiorkor:</em> Some weight loss (+), but the severe swelling hides it!<br>
+                    <em>Marasmic-Kwashiorkor:</em> Some weight loss (+).<br>
+                    <em>Undernutrition:</em> No severe weight loss yet (–).
+                </li>
+
+                <li class="reveal-text"><strong>D. Look at their Muscles 💪</strong><br>
+                    <em>Marasmus:</em> Severe muscle wasting (+++). The muscles are practically gone.<br>
+                    <em>Kwashiorkor:</em> Some muscle wasting (+).<br>
+                    <em>Marasmic-Kwashiorkor:</em> Some muscle wasting (+).<br>
+                    <em>Undernutrition:</em> Muscles are okay (–).
+                </li>
+
+                <li class="reveal-text"><strong>E. Check the Liver (Inside the tummy) 🩺</strong><br>
+                    <em>Marasmus:</em> Liver is normal (–).<br>
+                    <em>Kwashiorkor:</em> Very enlarged, fatty liver (+++). This is very dangerous.<br>
+                    <em>Marasmic-Kwashiorkor:</em> Slightly enlarged liver (+).<br>
+                    <em>Undernutrition:</em> Normal (–).
+                </li>
+            </ul>
+
+            <span class="transition-phrase reveal-text">Now that we understand this, let’s talk about…</span>
+
+            <h3 class="text-2xl font-bold text-white mt-8 mb-4 reveal-text">How to Fix It with Food! 🍲</h3>
+
+            <p class="reveal-text">
+                Usually, when children suffer from PEM, they lose their appetite. They don't want to eat at all! 😷
+            </p>
+
+            <p class="reveal-text">
+                So, in the early stages of caring for them, we use a <strong>Local Fluid Mixture</strong>. Liquids are much easier for a sick child to swallow than solid food.
+            </p>
+
+            <p class="reveal-text">
+                For children with Kwashiorkor or Marasmic-Kwashiorkor, we need to give them a lot of energy. Specifically, they need <span class="highlight-gold">58.3 kcal per kg of their body weight every single day</span>. This specific amount of energy helps them get strong enough to lose that bad fluid (oedema).
+            </p>
+
+            <div class="reveal-text bg-gray-900 border border-gray-700 rounded-lg p-6 my-8">
+                <p class="font-bold text-green-400 mb-4 text-xl">📝 Recipe for the Magic Fluid Mixture:</p>
+                <ul>
+                    <li>🥛 <strong>Powdered full cream milk:</strong> 23kg (Note: In a home or clinic setting, we use proportional scoops to match this ratio!).</li>
+                    <li>🌻 <strong>Vegetable oil:</strong> 50g (for amazing energy!).</li>
+                    <li>🍬 <strong>Pure cane sugar:</strong> 50g (for quick energy!).</li>
+                    <li>🌽 <strong>Corn pap:</strong> 750g (this acts as the base).</li>
+                </ul>
+                <p class="mt-4 border-t border-gray-700 pt-4">
+                    <strong>How to make it:</strong><br>
+                    Mix all these ingredients together very well. Then, add boiled and cooled water until it makes exactly <strong>1 litre</strong> of liquid.
+                </p>
+                <p class="mt-4 italic text-sm text-yellow-300">
+                    💡 Pro Tip: If you don't have full-cream milk powder, you can swap it for any protein you have! You can use egg, groundnut paste (peanut butter), crayfish, fish powder, or soybean milk. It works just as well to save the child!
+                </p>
+            </div>
+
+            <span class="transition-phrase reveal-text">Let’s now dive into…</span>
+
+            <h3 class="text-2xl font-bold text-white mt-8 mb-4 reveal-text">Solid Foods (Mixed Diets) 🍛</h3>
+
+            <p class="reveal-text">
+                Once the child is a bit stronger, or if they are over 7 months old, we can move to what we call "Mixed Diets." Research shows that we can treat these children very effectively using local food found right here in our own markets! 🛒
+            </p>
+
+            <p class="reveal-text">
+                We call these "Complementary protein-based diets." Here is a yummy, life-saving meal plan we can use to make them strong again:
+            </p>
+
+            <ul>
+                <li class="reveal-text"><strong>🌞 Breakfast</strong><br>
+                    Serve <strong>Corn pap, Guinea corn pap, or Wheat pap</strong>.<br>
+                    Pair it with <strong>Akara</strong> (fried bean balls) or <strong>Moi-moi</strong> (steamed bean pudding).<br>
+                    <em>Ingredients needed:</em> Grains for pap, black-eyed beans, pepper, onion, crayfish, palm oil, and salt.<br>
+                    <em>Snack option:</em> Mashed boiled yam with palm oil, crayfish, and a piece of sweet banana! 🍌
+                </li>
+
+                <li class="reveal-text"><strong>☀️ Lunch</strong><br>
+                    <strong>Rice and Beans!</strong> 🍚🥜<br>
+                    <em>Ingredients:</em> Rice, beans, pepper, onion, fresh tomato paste, palm oil, salt, and lots of crayfish for that extra protein kick.
+                </li>
+
+                <li class="reveal-text"><strong>🌙 Dinner</strong><br>
+                    <strong>Eko (Agidi) with Beans and Vegetable Soup</strong> 🥬<br>
+                    <em>Ingredients:</em> Fermented corn flour (for the Agidi), smashed beans, and healthy green vegetables.
+                </li>
+            </ul>
+
+            <span class="transition-phrase reveal-text">At this point, it’s important to consider…</span>
+
+            <p class="reveal-text mb-12">
+                ...that consistent feeding with these local, nutritious foods will help the child completely recover their weight, their muscle, and most importantly, their beautiful smile! 😊
+            </p>
+
+            <!-- SECTION 3: HYPERTENSION & DIABETES -->
+            <span class="transition-phrase reveal-text">Next, we’ll look at…</span>
+
+            <h2 id="part-3" class="text-3xl font-bold text-white mt-16 mb-6 reveal-text border-t border-gray-800 pt-12">Part 3: Nutritional Care for Hypertensive and Diabetic Patients 🍎❤️</h2>
+
+            <p class="reveal-text">
+                Let's put on our imaginary doctor's stethoscope. 🩺 We are going to learn exactly how to take care of people who have two very common health conditions: <span class="highlight-gold">Hypertension</span> (which means high blood pressure) and <span class="highlight-gold">Diabetes</span> (which means sugar problems).
+            </p>
+
+            <p class="reveal-text">
+                First, let's talk about Hypertension. What is it? 🤔 According to a big medical book called <em>Taber’s Cyclopedia Medical Dictionary</em>, hypertension is defined as a condition where a patient has a higher blood pressure than what is judged to be normal.
+            </p>
+
+            <p class="reveal-text">
+                Imagine a garden hose. 🚿 If the water pressure inside is too strong, it stretches and strains the hose, right? It’s exactly the same with our blood vessels! When the <strong>systolic pressure</strong> (the top number when doctors measure your arm) is above <span class="warning">140mm</span> of mercury, or the <strong>diastolic pressure</strong> (the bottom number) is above <span class="warning">90mm</span>, that person is considered a hypertensive patient.
+            </p>
+
+            <span class="transition-phrase reveal-text">Okay, let’s now move on to…</span>
+
+            <h2 id="part-4" class="text-3xl font-bold text-white mt-16 mb-6 reveal-text border-t border-gray-800 pt-12">Part 4: Diabetes Mellitus 🍬</h2>
+
+            <p class="reveal-text">
+                We are completely done with blood pressure. Now, let’s talk about <strong>Diabetes</strong>.
+            </p>
+
+            <p class="reveal-text">
+                <strong>Definition:</strong> Diabetes is a disorder of carbohydrate metabolism. It is characterized by <span class="highlight-gold">Hyperglycemia</span> (which means excess glucose or sugar in the blood) and <span class="highlight-gold">Glucosuria</span> (which means sugar spilling into the urine/pee). 
+            </p>
+
+            <p class="reveal-text">
+                This happens because of the inadequate production or utilization of <strong>insulin</strong>. Think of insulin as a special key 🗝️. It unlocks the doors to our body's cells so sugar can go inside and give us energy! If there's no key, the sugar just builds up in the blood.
+            </p>
+
+            <span class="transition-phrase reveal-text">Next, we’ll look at…</span>
+
+            <h3 class="text-2xl font-bold text-white mt-8 mb-4 reveal-text">The Classification of Diabetes 📊</h3>
+
+            <p class="reveal-text">
+                Majorly, there are two types of this condition:
+            </p>
+
+            <ul>
+                <li class="reveal-text">1️⃣ <span class="definition-term">Type 1 (IDDM):</span> This used to be called <em>Insulin-Dependent Diabetes Mellitus</em>. It happens because the "beta cells" (the tiny insulin factories in the body) are destroyed or reduced. This means there is NO insulin or very little of it. It usually happens in children and is diagnosed before age 20.</li>
+                <li class="reveal-text">2️⃣ <span class="definition-term">Type 2 (NIDDM):</span> This is <em>Non-Insulin Dependent</em>. It usually happens after age 40. Here, the supply of insulin is simply inadequate, or the body's "receptors" (the locks on the cell doors) don't respond to the insulin key anymore. 🗝️</li>
+            </ul>
+
+            <span class="transition-phrase reveal-text">Now that we understand this, let’s talk about…</span>
+
+            <h3 class="text-2xl font-bold text-white mt-8 mb-4 reveal-text">Warning Signs & Predisposing Factors ⚠️</h3>
+
+            <p class="reveal-text">
+                Before the obvious sickness starts, there are warning clues for Type 2 Diabetes:
+            </p>
+
+            <ul>
+                <li class="reveal-text">🧐 Individuals with a family history of diabetes.</li>
+                <li class="reveal-text">👶 Mothers who gave birth to very overweight babies or had repeated miscarriages.</li>
+                <li class="reveal-text">🥴 Individuals with spontaneous hypoglycemia (low sugar moments that cause weakness, sweating, and fainting).</li>
+            </ul>
+
+            <p class="reveal-text mt-6">
+                <strong>The Main Symptoms to watch out for:</strong><br>
+                An increase in thirst 🥤, constant hunger 🍔, frequent urination 🚽, weight loss, itching around the genital area, marked fatigue (extreme tiredness), vision changes, and slow healing of cuts. 🩹
+            </p>
+
+            <p class="reveal-text mt-6">
+                <strong>What predisposes someone to Type 2 Diabetes?</strong> (Things that make it more likely to happen):
+            </p>
+
+            <ul>
+                <li class="reveal-text">🧬 <strong>Family History.</strong></li>
+                <li class="reveal-text">⚖️ <strong>Excess Weight:</strong> Being overweight increases the body's demand for insulin.</li>
+                <li class="reveal-text">👴 <strong>Age:</strong> Chances increase as you get older.</li>
+                <li class="reveal-text">👩 <strong>Gender:</strong> Women are more likely to get it than men after age 30.</li>
+                <li class="reveal-text">🛋️ <strong>Inactivity:</strong> This is a big one! Sedentary lifestyles (sitting around too much) make the available insulin work less effectively. We need to get up and move! 🏃‍♂️</li>
+            </ul>
+
+            <span class="transition-phrase reveal-text">Let’s now dive into…</span>
+
+            <h3 class="text-2xl font-bold text-white mt-8 mb-4 reveal-text">Diet and Diabetes Goals 🎯</h3>
+
+            <p class="reveal-text">
+                Diet is the <strong>keystone</strong> (the absolute most important part) of treatment, especially for Type 2. 🥦 Is there one single "Diabetic Diet"? <strong>No.</strong> It always depends on the individual.
+            </p>
+
+            <p class="reveal-text">
+                If the patient is overweight, the emphasis MUST be on <strong>weight loss</strong>. The plan should reduce carbohydrates and fats so they lose weight but still eat adequately. The main aim is to help the body make better use of carbohydrates. The diet should be low in fats, especially saturated fats (like heavy animal fats).
+            </p>
+
+            <p class="reveal-text mt-6">
+                <strong>Our Goals for Nutritional Therapy are to:</strong> 
+            </p>
+
+            <ul>
+                <li class="reveal-text">1. Achieve physiologic blood glucose levels (normal, healthy sugar levels).</li>
+                <li class="reveal-text">2. Maintain desirable plasma lipids (healthy fats in the blood).</li>
+                <li class="reveal-text">3. Reduce body weight for obese persons.</li>
+                <li class="reveal-text">4. Reduce the possibility of complications like <strong>Retinopathy</strong> (eye disease), <strong>Nephropathy</strong> (kidney disease), and <strong>Neuropathy</strong> (nerve disease).</li>
+                <li class="reveal-text">5. Prevent <strong>Atherosclerosis</strong> (which is when blood vessels get clogged up with sticky fat).</li>
+                <li class="reveal-text">6. Establish consistent meal timing! ⏰</li>
+            </ul>
+
+            <p class="reveal-text mt-6">
+                <strong>Strategies: Obese vs. Non-Obese Patients</strong><br>
+                We treat patients differently based on their weight and insulin needs.
+            </p>
+
+            <ul>
+                <li class="reveal-text"><strong>For Obese patients (Type 2):</strong> We MUST decrease calories. Protecting their "beta-cell" function is a very urgent priority. Consistency in meal timing isn't crucial, but keeping average calories low IS crucial. 📉</li>
+                <li class="reveal-text"><strong>For Insulin-Dependent patients (Type 1):</strong> Decreasing calories is not the goal. However, consistency in meal timing and the ratio of carbs/protein/fat is <strong>very important</strong>. They also often need extra food for unusual exercise. 🍎🏃‍♂️</li>
+            </ul>
+
+            <span class="transition-phrase reveal-text">At this point, it’s important to consider…</span>
+
+            <h3 class="text-2xl font-bold text-white mt-8 mb-4 reveal-text">The Recommended Nutritional Plan 📋</h3>
+
+            <p class="reveal-text">
+                Based on the American Diabetes Association (ADA), here is the perfect breakdown for a healthy diet:
+            </p>
+
+            <div class="reveal-text bg-gray-900 border border-gray-700 rounded-lg p-6 my-6 font-mono text-lg md:text-xl">
+                <p>🍞 <strong>Carbohydrates:</strong> 55-60% (Emphasis on Unrefined carbs)</p>
+                <p class="mt-2">🍗 <strong>Protein:</strong> 12-20%</p>
+                <p class="mt-2">🥑 <strong>Fat:</strong> Less than 30%</p>
+                <p class="mt-2">🍳 <strong>Cholesterol:</strong> Less than 300mg/day</p>
+                <p class="mt-2">🌾 <strong>Fiber:</strong> Maximum of 50g/day</p>
+            </div>
+
+            <p class="reveal-text">
+                Remember, this diet must be adequate in vitamins too! If the patient is overweight, weight loss is essential, and this plan helps guarantee that.
+            </p>
+
+            <p class="reveal-text mt-12 mb-12">
+                And that wraps up our big lecture on caring for these patients! You did an absolutely wonderful job learning all of this today. I am so proud of you! 🌟
+            </p>
+
+            <!-- Continuous VIP CTA -->
+            <div class="reveal-text mt-16 pt-12 border-t border-gray-800 text-center">
+                <p class="font-bold text-green-400 text-3xl mb-4">Wait! One last thing...</p>
+                
+                <p class="mb-4">
+                    Join our VIP if you're yet to, for more study materials and other bonuses (worth #115,000). 🎁📚
+                </p>
+                
+                <p class="mb-8">For more details click below</p>
+                
+                <div class="flex flex-col items-center justify-center mt-6 mb-12">
+                    <div class="text-4xl animate-bounce mb-4">👇</div>
+                    <a href="https://tinyurl.com/2dbtvx2b" target="_blank" class="vip-btn bg-gradient-to-r from-green-500 to-green-700 text-white font-bold py-4 px-12 rounded-full text-2xl hover:scale-105 transition-transform duration-300 no-underline shadow-lg text-center">
+                        Click Here
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Scroll Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // Scroll Reveal Animation Logic
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        // Once revealed, stay revealed
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            const elements = document.querySelectorAll('.reveal-text');
+            elements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
